@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجبرني ويب - حلول الويب والتطوير</title>
+    <meta name="description" content="الجبرني ويب - نقدم حلول تطوير المواقع والتطبيقات الذكية وخدمات التصميم الإبداعي والتسويق الإلكتروني">
+    <meta name="keywords" content="تطوير مواقع، تصميم، برمجة، تطبيقات، الجبرني ويب">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --dark-color: #1a1a1a;
+            --light-color: #ecf0f1;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .nav-links a.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 10px;
+            gap: 3px;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8rem 0 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a"><stop offset="0" stop-color="%23ffffff" stop-opacity=".1"/><stop offset="1" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><g opacity=".8"><circle fill="url(%23a)" cx="200" cy="200" r="200"/><circle fill="url(%23a)" cx="800" cy="800" r="300"/><circle fill="url(%23a)" cx="400" cy="600" r="250"/></g></svg>') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            font-weight: 700;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 4rem 0;
+            margin-top: -2rem;
+            position: relative;
+            z-index: 3;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: white;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 6rem 0;
+            background: #f8f9fa;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .about-text h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .about-text p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .feature-check {
+            width: 20px;
+            height: 20px;
+            background: var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-img {
+            width: 100%;
+            height: 400px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 6rem 0;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .service-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            text-align: right;
+        }
+        
+        .service-features li {
+            padding: 0.3rem 0;
+            color: #666;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 6rem 0;
+            background: #f8f9fa;
+        }
+        
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .portfolio-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .portfolio-image {
+            height: 250px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-overlay-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+        
+        .portfolio-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .portfolio-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .portfolio-category {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info {
+            padding: 2rem;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: var(--light-color);
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-details p {
+            color: #666;
+        }
+        
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p,
+        .footer-section li {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0);
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .scroll-top:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                border-radius: 0 0 15px 15px;
+                padding: 1rem;
+                gap: 0;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links a {
+                padding: 1rem;
+                border-bottom: 1px solid #f0f0f0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="logo">
+                <div class="logo-icon">AW</div>
+                الجبرني ويب
+            </a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#portfolio">أعمالنا</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>الجبرني ويب</h1>
+                <p class="subtitle">حلول الويب والتطوير الاحترافية</p>
+                <p class="hero-description">
+                    نقدم أفضل الحلول التقنية لتطوير المواقع والتطبيقات الذكية بأحدث التقنيات العالمية. 
+                    نحن شريكك المثالي لتحقيق رؤيتك الرقمية وتطوير حضورك الإلكتروني بطريقة احترافية ومبتكرة.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">استكشف خدماتنا</a>
+                    <a href="#portfolio" class="btn btn-outline">شاهد أعمالنا</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" data-target="150">0</span>
+                    <div class="stat-label">مشروع منجز</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-target="120">0</span>
+                    <div class="stat-label">عميل سعيد</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-target="5">0</span>
+                    <div class="stat-label">سنوات خبرة</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-target="24">0</span>
+                    <div class="stat-label">ساعة دعم</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>من نحن</h2>
+                    <p>
+                        الجبرني ويب هو فريق متخصص من المطورين والمصممين المبدعين الذين يعملون بشغف لتقديم
+                        أفضل الحلول التقنية في مجال تطوير المواقع والتطبيقات. نحن نؤمن بأن التكنولوجيا 
+                        يجب أن تخدم أهدافك التجارية وتحقق رؤيتك الرقمية.
+                    </p>
+                    <p>
+                        مع سنوات من الخبرة في هذا المجال، تمكنا من بناء سمعة قوية في تقديم حلول مبتكرة 
+                        تلبي احتياجات عملائنا وتتجاوز توقعاتهم. نحن نستخدم أحدث التقنيات والأدوات لضمان 
+                        جودة عالية وأداء متميز.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            تصاميم حديثة ومتجاوبة
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            برمجة احترافية ونظيفة
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            دعم فني على مدار الساعة
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            أسعار تنافسية ومناسبة
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-img">💻</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خدماتنا</h2>
+                <p class="section-subtitle">
+                    نقدم مجموعة شاملة من الخدمات التقنية المتطورة لتلبية جميع احتياجاتك الرقمية
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>تطوير المواقع الإلكترونية</h3>
+                    <p>تصميم وتطوير مواقع إلكترونية احترافية ومتجاوبة مع جميع الأجهزة باستخدام أحدث التقنيات</p>
+                    <ul class="service-features">
+                        <li>مواقع الشركات والمؤسسات</li>
+                        <li>المتاجر الإلكترونية</li>
+                        <li>المدونات والمجلات الإلكترونية</li>
+                        <li>المواقع الشخصية ومعارض الأعمال</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>تطبيقات الهواتف الذكية</h3>
+                    <p>تطوير تطبيقات محمولة مبتكرة لأنظمة iOS و Android بواجهات مستخدم سهلة ووظائف متقدمة</p>
+                    <ul class="service-features">
+                        <li>تطبيقات Android</li>
+                        <li>تطبيقات iOS</li>
+                        <li>التطبيقات المختلطة</li>
+                        <li>تطبيقات الويب التقدمية</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>التصميم الإبداعي</h3>
+                    <p>خدمات تصميم شاملة تشمل الهوية البصرية وتصميم الواجهات والمواد التسويقية</p>
+                    <ul class="service-features">
+                        <li>تصميم الهوية البصرية</li>
+                        <li>تصميم واجهات المستخدم</li>
+                        <li>التصاميم الطباعية</li>
+                        <li>الرسوم المتحركة</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🛒</div>
+                    <h3>التجارة الإلكترونية</h3>
+                    <p>إنشاء متاجر إلكترونية متكاملة مع أنظمة دفع آمنة وإدارة متطورة للمنتجات والطلبات</p>
+                    <ul class="service-features">
+                        <li>منصات التجارة الإلكترونية</li>
+                        <li>بوابات الدفع الآمنة</li>
+                        <li>إدارة المخزون</li>
+                        <li>تحليلات المبيعات</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>تحسين محركات البحث</h3>
+                    <p>تحسين ظهور موقعك في محركات البحث وزيادة الزيارات العضوية من خلال استراتيجيات SEO متقدمة</p>
+                    <ul class="service-features">
+                        <li>تحسين محتوى الموقع</li>
+                        <li>البحث عن الكلمات المفتاحية</li>
+                        <li>بناء الروابط الخارجية</li>
+                        <li>تحليل الأداء والتقارير</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>الصيانة والدعم التقني</h3>
+                    <p>خدمات صيانة مستمرة ودعم تقني على مدار الساعة لضمان عمل موقعك بأفضل أداء</p>
+                    <ul class="service-features">
+                        <li>صيانة دورية للمواقع</li>
+                        <li>تحديثات الأمان</li>
+                        <li>نسخ احتياطية منتظمة</li>
+                        <li>دعم فني سريع</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أعمالنا</h2>
+                <p class="section-subtitle">
+                    مجموعة مختارة من أفضل مشاريعنا التي تعكس خبرتنا وإبداعنا في مختلف المجالات
+                </p>
+            </div>
+            
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">جميع الأعمال</button>
+                <button class="filter-btn" data-filter="websites">مواقع الويب</button>
+                <button class="filter-btn" data-filter="apps">التطبيقات</button>
+                <button class="filter-btn" data-filter="ecommerce">المتاجر الإلكترونية</button>
+                <button class="filter-btn" data-filter="design">التصميم</button>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="websites">
+                    <div class="portfolio-image">🏢</div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-overlay-content">
+                            <h4>موقع الشركة التجارية</h4>
+                            <p>موقع احترافي للشركات</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>موقع الشركة التجارية</h3>
+                        <p>موقع إلكتروني احترافي لشركة تجارية رائدة مع نظام إدارة محتوى متطور</p>
+                        <span class="portfolio-category">مواقع الويب</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="ecommerce">
+                    <div class="portfolio-image">🛍️</div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-overlay-content">
+                            <h4>متجر الأزياء الإلكتروني</h4>
+                            <p>منصة تجارة إلكترونية متكاملة</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>متجر الأزياء الإلكتروني</h3>
+                        <p>متجر إلكتروني متكامل للأزياء مع نظام دفع آمن وإدارة متقدمة للمنتجات</p>
+                        <span class="portfolio-category">التجارة الإلكترونية</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="apps">
+                    <div class="portfolio-image">📱</div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-overlay-content">
+                            <h4>تطبيق الخدمات</h4>
+                            <p>تطبيق ذكي للخدمات المحلية</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>تطبيق الخدمات المحلية</h3>
+                        <p>تطبيق ذكي يربط مقدمي الخدمات بالعملاء مع نظام حجز وتقييم متطور</p>
+                        <span class="portfolio-category">التطبيقات</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="websites">
+                    <div class="portfolio-image">🎓</div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-overlay-content">
+                            <h4>منصة التعليم الإلكتروني</h4>
+                            <p>نظام تعليمي متكامل</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>منصة التعليم الإلكتروني</h3>
+                        <p>منصة تعليمية شاملة تدعم الفيديوهات التفاعلية والاختبارات الذكية</p>
+                        <span class="portfolio-category">مواقع الويب</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="design">
+                    <div class="portfolio-image">🎨</div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-overlay-content">
+                            <h4>هوية بصرية متكاملة</h4>
+                            <p>تصميم شعار وهوية شركة</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>هوية بصرية متكاملة</h3>
+                        <p>تصميم هوية بصرية شاملة تتضمن الشعار والألوان والخطوط والمواد التسويقية</p>
+                        <span class="portfolio-category">التصميم</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="apps">
+                    <div class="portfolio-image">🍔</div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-overlay-content">
+                            <h4>تطبيق المطاعم</h4>
+                            <p>تطبيق طلب الطعام أونلاين</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>تطبيق طلب الطعام</h3>
+                        <p>تطبيق شامل لطلب الطعام من المطاعم مع تتبع الطلبات ونظام دفع متعدد</p>
+                        <span class="portfolio-category">التطبيقات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تواصل معنا</h2>
+                <p class="section-subtitle">
+                    نحن هنا لمساعدتك في تحقيق أهدافك الرقمية. تواصل معنا الآن للحصول على استشارة مجانية
+                </p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@aljabrani-web.com<br>contact@aljabrani-web.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>رقم الهاتف</h4>
+                            <p>+967 777 123 456<br>+967 712 345 678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <h4>واتساب</h4>
+                            <p>+967 777 123 456</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <h4>ساعات العمل</h4>
+                            <p>السبت - الخميس: 9:00 ص - 6:00 م<br>الجمعة: 2:00 م - 6:00 م</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">نوع الخدمة</label>
+                        <select id="service" name="service" style="width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; background: white;">
+                            <option value="">اختر نوع الخدمة</option>
+                            <option value="website">تطوير موقع إلكتروني</option>
+                            <option value="app">تطبيق هاتف ذكي</option>
+                            <option value="ecommerce">متجر إلكتروني</option>
+                            <option value="design">تصميم إبداعي</option>
+                            <option value="seo">تحسين محركات البحث</option>
+                            <option value="maintenance">صيانة ودعم تقني</option>
+                            <option value="consultation">استشارة تقنية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" name="message" placeholder="أخبرنا عن مشروعك وأهدافك..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>الجبرني ويب</h3>
+                    <p>نحن فريق متخصص في تطوير الحلول الرقمية المبتكرة. نقدم خدمات تطوير المواقع والتطبيقات بأعلى معايير الجودة والاحترافية.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">💼</a>
+                        <a href="#" class="social-link">📱</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#services">تطوير المواقع الإلكترونية</a></li>
+                        <li><a href="#services">تطبيقات الهواتف الذكية</a></li>
+                        <li><a href="#services">التجارة الإلكترونية</a></li>
+                        <li><a href="#services">التصميم الإبداعي</a></li>
+                        <li><a href="#services">تحسين محركات البحث</a></li>
+                        <li><a href="#services">الصيانة والدعم التقني</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#portfolio">أعمالنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p>📧 info@aljabrani-web.com</p>
+                    <p>📱 +967 777 123 456</p>
+                    <p>💬 واتساب: +967 777 123 456</p>
+                    <p>⏰ نعمل 6 أيام في الأسبوع</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 الجبرني ويب. جميع الحقوق محفوظة. صُمم وطُور بواسطة الجبرني ويب</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // تحميل الصفحة
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                startAnimations();
+                loadContentFromAdmin(); // تحميل المحتوى من لوحة التحكم
+
+                // إعادة تهيئة فلترة الأعمال بعد تحميل المحتوى
+                setTimeout(() => {
+                    initializePortfolioFilters();
+                }, 100);
+            }, 1500);
+        });
+
+        // قائمة الجوال
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            
+            const spans = menuToggle.querySelectorAll('span');
+            if (navLinks.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans.forEach(span => {
+                    span.style.transform = 'none';
+                    span.style.opacity = '1';
+                });
+            }
+        });
+
+        // التنقل السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // إغلاق القائمة على الجوال
+                    navLinks.classList.remove('active');
+                    menuToggle.querySelectorAll('span').forEach(span => {
+                        span.style.transform = 'none';
+                        span.style.opacity = '1';
+                    });
+                }
+            });
+        });
+
+        // تحديث القائمة النشطة
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // أنيميشن الأرقام
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // مراقب التمرير للرسوم المتحركة
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // تفعيل أنيميشن الأرقام عند الوصول لقسم الإحصائيات
+                    if (entry.target.classList.contains('stats')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // مراقبة العناصر للأنيميشن
+        function startAnimations() {
+            const animatedElements = document.querySelectorAll('.service-card, .portfolio-item, .stat-card, .about, .stats');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease';
+                observer.observe(el);
+            });
+        }
+
+
+        // زر العودة لأعلى
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // نموذج الاتصال
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // محاكاة إرسال النموذج
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'جاري الإرسال...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('شكراً لتواصلك معنا! سنقوم بالرد عليك في أقرب وقت ممكن.');
+                this.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+            
+            // حفظ البيانات في التخزين المحلي للوحة التحكم
+            saveContactMessage(data);
+        });
+
+        // حفظ رسائل التواصل
+        function saveContactMessage(data) {
+            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+            const message = {
+                ...data,
+                id: Date.now(),
+                date: new Date().toISOString(),
+                status: 'new'
+            };
+            messages.unshift(message);
+            localStorage.setItem('contactMessages', JSON.stringify(messages));
+        }
+
+
+        // تتبع زيارات الموقع
+        function trackVisit() {
+            const visits = JSON.parse(localStorage.getItem('siteVisits') || '[]');
+            const visit = {
+                date: new Date().toISOString(),
+                page: window.location.pathname,
+                userAgent: navigator.userAgent,
+                referrer: document.referrer
+            };
+            visits.push(visit);
+            localStorage.setItem('siteVisits', JSON.stringify(visits));
+        }
+
+        // تشغيل تتبع الزيارات
+        trackVisit();
+
+        // تأثيرات إضافية للخدمات
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.querySelector('.service-icon').style.transform = 'scale(1.2) rotate(360deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.querySelector('.service-icon').style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // تأثيرات لأعمال المحفظة
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // يمكن إضافة نافذة منبثقة لعرض تفاصيل أكثر
+                const title = this.querySelector('h3').textContent;
+                const description = this.querySelector('p').textContent;
+                
+                // مثال على نافذة منبثقة بسيطة
+                const modal = document.createElement('div');
+                modal.innerHTML = `
+                    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; display: flex; align-items: center; justify-content: center;" onclick="this.remove()">
+                        <div style="background: white; padding: 2rem; border-radius: 15px; max-width: 500px; margin: 20px;" onclick="event.stopPropagation()">
+                            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">${title}</h3>
+                            <p style="color: #666; margin-bottom: 1.5rem;">${description}</p>
+                            <button onclick="this.closest('div').remove()" style="background: var(--gradient-primary); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">إغلاق</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            });
+        });
+
+        // شريط التقدم
+        const progressBar = document.createElement('div');
+        progressBar.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--gradient-primary);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        `;
+        document.body.appendChild(progressBar);
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+        });
+
+        // روابط التواصل الاجتماعي
+        document.querySelectorAll('.social-link').forEach((link, index) => {
+            const platforms = ['https://facebook.com', 'https://instagram.com', 'https://twitter.com', 'https://linkedin.com', 'https://wa.me/967777123456'];
+            if (platforms[index]) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.open(platforms[index], '_blank');
+                });
+            }
+        });
+
+        // تحسينات إضافية للأداء
+        window.addEventListener('load', function() {
+            // تحسين الصور الكسولة
+            const images = document.querySelectorAll('img[data-src]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            images.forEach(img => imageObserver.observe(img));
+        });
+
+        // إعادة تهيئة فلترة الأعمال
+        function initializePortfolioFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+
+                    // تحديث الأزرار النشطة
+                    filterButtons.forEach(button => button.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // فلترة العناصر
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 100);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        }
+
+        // تحميل المحتوى من لوحة التحكم
+        function loadContentFromAdmin() {
+            console.log('🔄 بدء تحميل المحتوى من لوحة التحكم...');
+
+            // تحميل محتوى Hero
+            const heroContent = JSON.parse(localStorage.getItem('heroContent') || '{}');
+            console.log('📝 محتوى Hero:', heroContent);
+
+            if (heroContent.title) {
+                document.querySelector('.hero h1').textContent = heroContent.title;
+                console.log('✅ تم تحديث عنوان Hero');
+            }
+            if (heroContent.subtitle) {
+                document.querySelector('.hero .subtitle').textContent = heroContent.subtitle;
+                console.log('✅ تم تحديث وصف Hero');
+            }
+            if (heroContent.description) {
+                document.querySelector('.hero-description').textContent = heroContent.description;
+                console.log('✅ تم تحديث وصف Hero الطويل');
+            }
+            if (heroContent.servicesBtn) {
+                document.querySelector('.hero-buttons a:first-child').textContent = heroContent.servicesBtn;
+                console.log('✅ تم تحديث زر الخدمات');
+            }
+            if (heroContent.portfolioBtn) {
+                document.querySelector('.hero-buttons a:last-child').textContent = heroContent.portfolioBtn;
+                console.log('✅ تم تحديث زر الأعمال');
+            }
+
+            // تحميل الإحصائيات
+            const siteStats = JSON.parse(localStorage.getItem('siteStats') || '{}');
+            const statCards = document.querySelectorAll('.stat-card');
+            if (siteStats.projects && statCards[0]) {
+                statCards[0].querySelector('.stat-number').setAttribute('data-target', siteStats.projects);
+                statCards[0].querySelector('.stat-number').textContent = siteStats.projects;
+            }
+            if (siteStats.clients && statCards[1]) {
+                statCards[1].querySelector('.stat-number').setAttribute('data-target', siteStats.clients);
+                statCards[1].querySelector('.stat-number').textContent = siteStats.clients;
+            }
+            if (siteStats.experience && statCards[2]) {
+                statCards[2].querySelector('.stat-number').setAttribute('data-target', siteStats.experience);
+                statCards[2].querySelector('.stat-number').textContent = siteStats.experience;
+            }
+            if (siteStats.support && statCards[3]) {
+                statCards[3].querySelector('.stat-number').setAttribute('data-target', siteStats.support);
+                statCards[3].querySelector('.stat-number').textContent = siteStats.support;
+            }
+
+            // تحميل محتوى "من نحن"
+            const aboutContent = JSON.parse(localStorage.getItem('aboutContent') || '{}');
+            if (aboutContent.text1) {
+                document.querySelector('.about-text p:first-of-type').textContent = aboutContent.text1;
+            }
+            if (aboutContent.text2) {
+                document.querySelector('.about-text p:last-of-type').textContent = aboutContent.text2;
+            }
+
+            // تحميل الخدمات
+            const servicesContent = JSON.parse(localStorage.getItem('servicesContent') || '[]');
+            if (servicesContent.length > 0) {
+                const serviceCards = document.querySelectorAll('.service-card');
+                servicesContent.forEach((service, index) => {
+                    if (serviceCards[index]) {
+                        serviceCards[index].querySelector('.service-icon').textContent = service.icon;
+                        serviceCards[index].querySelector('h3').textContent = service.title;
+                        serviceCards[index].querySelector('p').textContent = service.description;
+
+                        const featuresList = serviceCards[index].querySelector('.service-features');
+                        if (featuresList && service.features) {
+                            featuresList.innerHTML = service.features.map(feature => `<li>${feature}</li>`).join('');
+                        }
+                    }
+                });
+            }
+
+            // تحميل الأعمال
+            const portfolioContent = JSON.parse(localStorage.getItem('portfolioContent') || '[]');
+            if (portfolioContent.length > 0) {
+                const portfolioGrid = document.querySelector('.portfolio-grid');
+                if (portfolioGrid) {
+                    portfolioGrid.innerHTML = portfolioContent.map(item => `
+                        <div class="portfolio-item" data-category="${item.category}">
+                            <div class="portfolio-image">${item.icon}</div>
+                            <div class="portfolio-overlay">
+                                <div class="portfolio-overlay-content">
+                                    <h4>${item.title}</h4>
+                                    <p>${item.description}</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-info">
+                                <h3>${item.title}</h3>
+                                <p>${item.description}</p>
+                                <span class="portfolio-category">${getCategoryName(item.category)}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // تحميل المشاريع من لوحة التحكم
+            const projectsContent = JSON.parse(localStorage.getItem('projects') || '[]');
+            console.log('📋 المشاريع المحملة:', projectsContent);
+
+            if (projectsContent.length > 0) {
+                // يمكن إضافة قسم منفصل للمشاريع أو دمجها مع الأعمال
+                // للآن سنضيفها كأعمال إضافية
+                const portfolioGrid = document.querySelector('.portfolio-grid');
+                if (portfolioGrid) {
+                    const existingItems = portfolioGrid.innerHTML;
+                    const projectsAsPortfolio = projectsContent.map(project => `
+                        <div class="portfolio-item" data-category="${getProjectCategory(project.type)}">
+                            <div class="portfolio-image">${getProjectIcon(project.type)}</div>
+                            <div class="portfolio-overlay">
+                                <div class="portfolio-overlay-content">
+                                    <h4>${project.name}</h4>
+                                    <p>${project.description || 'مشروع من لوحة التحكم'}</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-info">
+                                <h3>${project.name}</h3>
+                                <p>${project.description || 'مشروع من لوحة التحكم'}</p>
+                                <span class="portfolio-category">${getProjectTypeName(project.type)}</span>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    portfolioGrid.innerHTML = existingItems + projectsAsPortfolio;
+                    console.log('✅ تم إضافة', projectsContent.length, 'مشروع إلى الأعمال');
+                }
+            } else {
+                console.log('⚠️ لا توجد مشاريع محفوظة في لوحة التحكم');
+            }
+
+            // تحميل معلومات التواصل
+            const contactInfo = JSON.parse(localStorage.getItem('contactInfo') || '{}');
+            console.log('📞 معلومات التواصل المحملة:', contactInfo);
+
+            const contactItems = document.querySelectorAll('.contact-item');
+            console.log('📋 عدد عناصر التواصل الموجودة:', contactItems.length);
+
+            // تحديث البريد الإلكتروني
+            if (contactInfo.email && contactItems[0]) {
+                const emailParagraph = contactItems[0].querySelector('.contact-details p');
+                if (emailParagraph) {
+                    emailParagraph.innerHTML = contactInfo.email.replace(/\n/g, '<br>');
+                    console.log('✅ تم تحديث البريد الإلكتروني:', contactInfo.email);
+                }
+            }
+
+            // تحديث أرقام الهاتف
+            if (contactInfo.phone1 && contactItems[1]) {
+                const phoneParagraph = contactItems[1].querySelector('.contact-details p');
+                if (phoneParagraph) {
+                    let phoneText = contactInfo.phone1;
+                    if (contactInfo.phone2) {
+                        phoneText += '<br>' + contactInfo.phone2;
+                    }
+                    phoneParagraph.innerHTML = phoneText;
+                    console.log('✅ تم تحديث أرقام الهاتف:', contactInfo.phone1, contactInfo.phone2);
+                }
+            }
+
+            // تحديث رقم الواتساب
+            if (contactInfo.whatsapp && contactItems[2]) {
+                const whatsappParagraph = contactItems[2].querySelector('.contact-details p');
+                if (whatsappParagraph) {
+                    whatsappParagraph.textContent = contactInfo.whatsapp;
+                    console.log('✅ تم تحديث رقم الواتساب:', contactInfo.whatsapp);
+                }
+            }
+
+            // تحديث ساعات العمل
+            if (contactInfo.hours && contactItems[3]) {
+                const hoursParagraph = contactItems[3].querySelector('.contact-details p');
+                if (hoursParagraph) {
+                    hoursParagraph.innerHTML = contactInfo.hours.replace(/\n/g, '<br>');
+                    console.log('✅ تم تحديث ساعات العمل:', contactInfo.hours);
+                }
+            }
+
+            // تحميل محتوى الفوتر
+            const footerContent = JSON.parse(localStorage.getItem('footerContent') || '{}');
+            if (footerContent.description) {
+                document.querySelector('.footer-section p').textContent = footerContent.description;
+            }
+
+            // تحديث روابط وسائل التواصل
+            const socialLinks = document.querySelectorAll('.social-link');
+            if (footerContent.facebook && socialLinks[0]) {
+                socialLinks[0].setAttribute('href', footerContent.facebook);
+            }
+            if (footerContent.instagram && socialLinks[1]) {
+                socialLinks[1].setAttribute('href', footerContent.instagram);
+            }
+            if (footerContent.twitter && socialLinks[2]) {
+                socialLinks[2].setAttribute('href', footerContent.twitter);
+            }
+            if (footerContent.linkedin && socialLinks[3]) {
+                socialLinks[3].setAttribute('href', footerContent.linkedin);
+            }
+            if (footerContent.whatsapp && socialLinks[4]) {
+                socialLinks[4].setAttribute('href', footerContent.whatsapp);
+            }
+
+            console.log('🎉 تم الانتهاء من تحميل جميع المحتويات من لوحة التحكم');
+        }
+
+        // دالة مساعدة للحصول على اسم الفئة
+        function getCategoryName(category) {
+            const categories = {
+                'websites': 'مواقع الويب',
+                'apps': 'التطبيقات',
+                'ecommerce': 'التجارة الإلكترونية',
+                'design': 'التصميم'
+            };
+            return categories[category] || category;
+        }
+
+        // دوال مساعدة للمشاريع
+        function getProjectCategory(type) {
+            const categories = {
+                'website': 'websites',
+                'app': 'apps',
+                'ecommerce': 'ecommerce',
+                'design': 'design'
+            };
+            return categories[type] || 'websites';
+        }
+
+        function getProjectIcon(type) {
+            const icons = {
+                'website': '🌐',
+                'app': '📱',
+                'ecommerce': '🛒',
+                'design': '🎨'
+            };
+            return icons[type] || '📁';
+        }
+
+        function getProjectTypeName(type) {
+            const types = {
+                'website': 'موقع إلكتروني',
+                'app': 'تطبيق هاتف',
+                'ecommerce': 'متجر إلكتروني',
+                'design': 'تصميم'
+            };
+            return types[type] || type;
+        }
+
+        // معلومات للمطورين
+        console.log(`
+        🚀 موقع الجبرني ويب
+        ✅ تم التحميل بنجاح
+        📱 متجاوب مع جميع الأجهزة
+        🎨 تصميم حديث ومتطور
+        ⚡ محسن للسرعة والأداء
+        🔧 كود نظيف ومنظم
+
+        تم التطوير بواسطة: الجبرني ويب
+        التاريخ: ${new Date().toLocaleDateString('ar-SA')}
+        `);
+    </script>
+</body>
+</html>
